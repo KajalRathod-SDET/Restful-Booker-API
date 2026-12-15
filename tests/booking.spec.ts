@@ -18,14 +18,14 @@ test.describe('Booking flow', () => {
     });
 
     test('retrieve the booking', async ({ request }) => {
-        const response = await request.get('/booking/${bookingId}');
+        const response = await request.get('/booking/' + bookingId);
         expect(response.status()).toBe(200);
         expect(await response.json()).toEqual(newBooking);
     });
 
     test('update the booking', async ({ request }) => {
         const token = await getToken(request);
-        const response = await request.put('/booking/${bookingId}', {
+        const response = await request.put('/booking/' + bookingId, {
             data: updatedBooking,
             headers: authHeader(token),
         });
@@ -33,19 +33,19 @@ test.describe('Booking flow', () => {
         expect(await response.json()).toEqual(updatedBooking);
 
         // Fetch again to prove the change was saved
-        const check = await request.get('/booking/${bookingId}');
+        const check = await request.get('/booking/' + bookingId);
         expect(await check.json()).toEqual(updatedBooking);
     });
 
     test('delete the booking', async ({ request }) => {
         const token = await getToken(request);
-        const response = await request.delete('/booking/${bookingId}', {
+        const response = await request.delete('/booking/' + bookingId, {
             headers: authHeader(token),
         });
         // This API returns 201 for a successful delete
         expect(response.status()).toBe(201);
 
-        const check = await request.get('/booking/${bookingId}');
+        const check = await request.get('/booking/' + bookingId);
         expect(check.status()).toBe(404);
     });
 });

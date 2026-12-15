@@ -26,14 +26,14 @@ test.describe('Negative scenarios', () => {
 
     test('update without a token is forbidden', async ({ request }) => {
         const id = await createBooking(request);
-        const response = await request.put('/booking/${id}', { data: updatedBooking });
+        const response = await request.put('/booking/' + id, { data: updatedBooking });
         expect(response.status()).toBe(403);
         expect(await response.text()).toBe('Forbidden');
     });
 
     test('update with an invalid token is forbidden', async ({ request }) => {
         const id = await createBooking(request);
-        const response = await request.put('/booking/${id}', {
+        const response = await request.put('/booking/' + id, {
             data: updatedBooking,
             headers: { Cookie: 'token=invalid' },
         });
@@ -43,7 +43,7 @@ test.describe('Negative scenarios', () => {
 
     test('delete without a token is forbidden', async ({ request }) => {
         const id = await createBooking(request);
-        const response = await request.delete('/booking/${id}');
+        const response = await request.delete('/booking/' + id);
         expect(response.status()).toBe(403);
         expect(await response.text()).toBe('Forbidden');
     });
