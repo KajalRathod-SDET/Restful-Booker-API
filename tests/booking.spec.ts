@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { newBooking, updatedBooking } from '../src/Test_data/bookingData';
 import { getToken } from '../src/Utils/helper';
 
-test.describe('Booking CRUD flow', () => {
+test.describe('Booking flow', () => {
     // Tests run in order because each one needs the booking id from the first
     test.describe.configure({ mode: 'serial' });
 
