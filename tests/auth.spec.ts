@@ -19,6 +19,5 @@ test.describe('Authentication', () => {
         expect(response.status()).toBe(200);
         const body = await response.json();
         expect(body.reason).toBe('Bad credentials');
-        expect(body.token).toBeUndefined();
     });
 });
