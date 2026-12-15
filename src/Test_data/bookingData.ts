@@ -12,6 +12,6 @@ export const updatedBooking = {
     lastname: 'Vinsmoke',
     totalprice: 200,
     depositpaid: true,
-    bookingdates: { checkin: '2026-01-01', checkout: '2026-01-05' },
-    additionalneeds: 'Breakfast',
+    bookingdates: { checkin: '2026-02-01', checkout: '2026-02-05' },
+    additionalneeds: 'Dinner',
 };
