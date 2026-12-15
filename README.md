@@ -11,8 +11,9 @@ Automated API tests for the [Restful Booker API](https://restful-booker.herokuap
 ## How to run
 
 You need Node.js 18 or newer.
+
 npm install
-npm tes
+npm test
 
 
 ## Folder structure
