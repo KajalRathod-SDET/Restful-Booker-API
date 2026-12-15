@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { newBooking, updatedBooking } from '../src/Test_data/bookingData';
-import { getToken } from '../src/Utils/helper';
+import { getToken, authHeader } from '../src/Utils/helper';
 
 test.describe('Booking flow', () => {
     // Tests run in order because each one needs the booking id from the first
@@ -27,7 +27,7 @@ test.describe('Booking flow', () => {
         const token = await getToken(request);
         const response = await request.put(`/booking/${bookingId}`, {
             data: updatedBooking,
-            headers: { Cookie: `token=${token}` },
+            headers: authHeader(token),
         });
         expect(response.status()).toBe(200);
         expect(await response.json()).toEqual(updatedBooking);
@@ -40,7 +40,7 @@ test.describe('Booking flow', () => {
     test('delete the booking', async ({ request }) => {
         const token = await getToken(request);
         const response = await request.delete(`/booking/${bookingId}`, {
-            headers: { Cookie: `token=${token}` },
+            headers: authHeader(token),
         });
         // This API returns 201 for a successful delete
         expect(response.status()).toBe(201);

@@ -17,3 +17,8 @@ export async function createBooking(request: APIRequestContext) {
     const body = await response.json();
     return body.bookingid;
 }
+
+// Builds the header the API needs for update and delete
+export function authHeader(token: string) {
+    return { Cookie: `token=${token}` };
+}

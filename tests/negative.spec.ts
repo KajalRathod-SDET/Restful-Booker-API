@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { updatedBooking } from '../src/Test_data/bookingData';
-import { createBooking, getToken } from '../src/Utils/helper';
+import { createBooking, getToken, authHeader } from '../src/Utils/helper';
 
 test.describe('Negative scenarios', () => {
     test('non-existent booking id returns 404', async ({ request }) => {
@@ -51,7 +51,7 @@ test.describe('Negative scenarios', () => {
     test('delete a non-existent booking returns 405', async ({ request }) => {
         const token = await getToken(request);
         const response = await request.delete('/booking/99999999', {
-            headers: { Cookie: `token=${token}` },
+            headers: authHeader(token),
         });
         // This API returns 405 here instead of 404
         expect(response.status()).toBe(405);
