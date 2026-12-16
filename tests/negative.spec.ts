@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { updatedBooking } from '../src/Test_data/bookingData';
+import { newBooking, updatedBooking } from '../src/Test_data/bookingData';
 import { createBooking, getToken, authHeader } from '../src/Utils/helper';
 
 test.describe('Negative scenarios', () => {
@@ -29,6 +29,10 @@ test.describe('Negative scenarios', () => {
         const response = await request.put('/booking/' + id, { data: updatedBooking });
         expect(response.status()).toBe(403);
         expect(await response.text()).toBe('Forbidden');
+
+        // Recheck
+        const check = await request.get('/booking/' + id);
+        expect(await check.json()).toEqual(newBooking);
     });
 
     test('update with an invalid token is forbidden', async ({ request }) => {
@@ -39,6 +43,10 @@ test.describe('Negative scenarios', () => {
         });
         expect(response.status()).toBe(403);
         expect(await response.text()).toBe('Forbidden');
+
+        // Recheck
+        const check = await request.get('/booking/' + id);
+        expect(await check.json()).toEqual(newBooking);
     });
 
     test('delete without a token is forbidden', async ({ request }) => {
@@ -46,6 +54,10 @@ test.describe('Negative scenarios', () => {
         const response = await request.delete('/booking/' + id);
         expect(response.status()).toBe(403);
         expect(await response.text()).toBe('Forbidden');
+
+        // Recheck
+        const check = await request.get('/booking/' + id);
+        expect(check.status()).toBe(200);
     });
 
     test('delete a non-existent booking returns 405', async ({ request }) => {
@@ -53,7 +65,6 @@ test.describe('Negative scenarios', () => {
         const response = await request.delete('/booking/99999999', {
             headers: authHeader(token),
         });
-        // This API returns 405 here instead of 404
         expect(response.status()).toBe(405);
         expect(await response.text()).toBe('Method Not Allowed');
     });

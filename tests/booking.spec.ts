@@ -47,5 +47,10 @@ test.describe('Booking flow', () => {
 
         const check = await request.get('/booking/' + bookingId);
         expect(check.status()).toBe(404);
+
     });
+
+
+
+
 });
