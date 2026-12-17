@@ -1,44 +1,55 @@
-# Restful Booker API Tests
+# Playwright Restful Booker API Tests
 
-Automated API tests for the [Restful Booker API](https://restful-booker.herokuapp.com/apidoc/index.html), written with Playwright and TypeScript. There is no UI testing.
+Automated API tests for the [Restful Booker API](https://restful-booker.herokuapp.com/apidoc/index.html), written with Playwright (`APIRequestContext`) and TypeScript.
 
-## In Scope
+## What is covered
 
-- Login with a valid and an invalid username and password
-- Create a booking, get it, update it, delete it, and check each result
-- Error cases: wrong booking ID, missing fields, and missing or wrong token
+13 tests in 3 spec files:
+
+- **Authentication (2):** login with valid and invalid credentials
+- **Booking flow (4):** create, retrieve, update and delete a booking, verifying each result
+- **Negative scenarios (7):** non-existent ID, non-numeric ID, missing fields on create, update with no or invalid token, delete with no token, delete of a non-existent booking
 
 ## How to run
 
-You need Node.js 18 or newer.
+You need Node.js (tested on version [your version]).
 
-## Execute below command to run the script
+```bash
 npm install
 npm test
+```
 
-## Folder structure
+To run a single file:
+
+```bash
+npx playwright test tests/auth.spec.ts
+```
+
+## Project structure
 
 ```
 src/
-  config/      : base URL, username and password
-  Test_data/   : booking details used by the tests
-  Utils/       :  helper functions (get a token, create a booking, build the auth header)
+  config/       config.ts        : base URL, username and password
+  Test_data/    bookingData.ts   : newBooking and updatedBooking payloads
+  Utils/        helper.ts        : getToken, createBooking, authHeader
 tests/
-  auth.spec.ts      : login tests
-  booking.spec.ts   : create, get, update, delete
-  negative.spec.ts  : error cases
+  auth.spec.ts        : login tests
+  booking.spec.ts     : create, get, update, delete (run in order)
+  negative.spec.ts    : error and unauthorized cases
+playwright.config.ts  : test folder, timeout, base URL and Accept header
 ```
 
-## Workflow
+## How it works
 
-- The tests use Playwright's APIRequestContext. The base URL is set once in playwright.config.ts.
+- Tests use Playwright's `APIRequestContext`. The base URL is set once in `playwright.config.ts`.
 - The booking ID is read from the create response, never hard-coded.
-- Getting a token and creating a booking are helper functions, so the code is not repeated.
-- Each test checks the status code and the response body.
+- Getting a token, creating a booking and building the auth header are helper functions, so the code is not repeated.
+- Configuration and test data are kept in their own files.
+- Tests check status codes, and response bodies or error messages.
 
 ## Assumptions and limitations
 
-- Tests use the public demo API, so they need internet and can be slow.
-- Credentials are the public demo ones, kept in src/config/config.ts.
-- The tests assert the status codes and messages this API actually returns.
+- The tests use the public demo API, so they need internet and can be slow.
+- The username and password are the public demo ones, kept in `src/config/config.ts`.
+- The tests assert the status codes and messages this API actually returns, even where they differ from common REST conventions.
 - The booking flow tests run in order because they share one booking ID.
